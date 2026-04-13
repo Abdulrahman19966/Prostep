@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProStep Sports Academy</title>
+    <style>
+        :root { --gold: #d4af37; --blue: #09264c; --white: #ffffff; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #fdfaf1; color: #333; direction: rtl; }
+        
+        /* الهيدر واللوجو */
+        header { background: #09264c; padding: 40px 20px; text-align: center; border-bottom: 5px solid var(--gold); }
+        .logo-img { width: 180px; height: auto; border-radius: 15px; margin-bottom: 15px; box-shadow: 0 0 20px rgba(212,175,55,0.4); }
+        
+        .company-name { 
+            color: var(--gold); 
+            font-size: 3.5rem; 
+            font-weight: bold; 
+            margin: 0;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { transform: scale(1); text-shadow: 0 0 10px var(--gold); }
+            to { transform: scale(1.05); text-shadow: 0 0 30px var(--gold), 0 0 10px white; }
+        }
+        .slogan { color: #fff; font-size: 1.3rem; margin-top: 10px; letter-spacing: 2px; }
+
+        /* المحتوى */
+        .content-section { max-width: 800px; margin: 30px auto; padding: 25px; background: white; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border: 1px solid #eee; }
+        h2 { color: var(--blue); border-bottom: 3px solid var(--gold); display: inline-block; padding-bottom: 5px; }
+        p { line-height: 1.8; font-size: 1.15rem; color: #444; }
+        .vision-box { background: #fffcf2; padding: 20px; border-right: 6px solid var(--gold); margin: 25px 0; border-radius: 0 15px 15px 0; }
+
+        /* الاستمارة */
+        .form-card { background: white; padding: 35px; border-radius: 20px; max-width: 550px; margin: 40px auto; box-shadow: 0 15px 40px rgba(0,0,0,0.12); border: 1px solid var(--gold); }
+        label { display: block; margin-top: 15px; font-weight: bold; color: var(--blue); }
+        input, select { width: 100%; padding: 14px; margin-top: 8px; border: 2px solid #eee; border-radius: 10px; font-size: 16px; transition: 0.3s; }
+        input:focus { border-color: var(--gold); outline: none; }
+        .hidden-fields { display: none; margin-top: 20px; background: #f9f9f9; padding: 20px; border-radius: 12px; }
+        .age-badge { background: var(--gold); color: #000; padding: 5px 12px; border-radius: 6px; font-weight: bold; margin-right: 10px; font-size: 0.9rem; }
+        
+        .btn { background: #25d366; color: white; padding: 20px; border: none; border-radius: 12px; cursor: pointer; font-size: 22px; width: 100%; font-weight: bold; margin-top: 30px; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3); }
+        .btn:hover { background: #128c7e; transform: translateY(-3px); }
+
+        /* زر الموسيقى */
+        #audioBtn { position: fixed; bottom: 20px; left: 20px; background: var(--gold); color: #000; border: none; border-radius: 50px; padding: 12px 25px; cursor: pointer; font-weight: bold; z-index: 9999; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://i.ibb.co/LhqZ9pS/1000190332.png" alt="ProStep Logo" class="logo-img">
+    <div class="company-name">PRO STEP</div>
+    <div class="slogan">الرياضة للجميع</div>
+</header>
+
+<div class="content-section">
+    <h2>لماذا الرياضة؟ 🏃‍♂️</h2>
+    <p>في <strong>برو ستيب</strong>، نؤمن أن الرياضة هي الدرع الواقي لأبنائنا. هي ليست مجرد تمارين، بل هي أسلوب حياة يصفي الذهن ويبني الشخصية القيادية.</p>
+    
+    <div class="vision-box">
+        <h3>رؤيتنا المجتمعية 🛡️</h3>
+        <p>رسالتنا هي حماية جيل المستقبل في أرمنت من مخاطر الإدمان وطريق الشبهات. من خلال الرياضة و<strong>ندوات التوعية الدورية</strong>، نصنع بطلاً واعياً يخدم نفسه ومجتمعه.</p>
+    </div>
+</div>
+
+<div class="form-card">
+    <h2 style="text-align:center">انضم لأبطال ProStep</h2>
+    
+    <label>ما الخدمة التي تبحث عنها؟</label>
+    <select id="serviceType" onchange="toggleForm()">
+        <option value="">-- اختر الخدمة --</option>
+        <option value="اشتراك في الأكاديمية">اشتراك في الأكاديمية</option>
+        <option value="تنظيم بطولة">تنظيم بطولة</option>
+        <option value="حجز ملاعب">حجز ملاعب</option>
+    </select>
+
+    <div id="academySection" class="hidden-fields">
+        <label>اسم اللاعب</label>
+        <input type="text" id="pName" placeholder="الاسم ثلاثي">
+
+        <label>تاريخ الميلاد <span id="ageVal" class="age-badge" style="display:none"></span></label>
+        <input type="date" id="pBirth" onchange="calcAge()">
+
+        <label>العنوان</label>
+        <input type="text" id="pAddress" placeholder="أرمنت / الأقصر">
+
+        <label>المدرسة</label>
+        <input type="text" id="pSchool" placeholder="اسم المدرسة">
+    </div>
+
+    <label>رقم الواتساب للتواصل</label>
+    <input type="tel" id="pPhone" placeholder="01xxxxxxxxx">
+
+    <button class="btn" onclick="sendToWA()">إرسال الطلب عبر واتساب 💬</button>
+</div>
+
+<div id="player" style="display:none"></div>
+<button onclick="toggleAudio()" id="audioBtn">🔊 تشغيل رسمنالك</button>
+
+<script>
+  // كود يوتيوب لتشغيل رسمنالك
+  var tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+  var player;
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+      height: '0', width: '0', videoId: 'K_Yp09WkZls',
+      events: { 'onReady': function() {
+        document.body.addEventListener('click', function() {
+            player.playVideo();
+        }, { once: true });
+      }}
+    });
+  }
+
+  function toggleAudio() {
+    var state = player.getPlayerState();
+    if (state == 1) { player.pauseVideo(); document.getElementById('audioBtn').textContent = "🔇 إيقاف"; }
+    else { player.playVideo(); document.getElementById('audioBtn').textContent = "🔊 تشغيل"; }
+  }
+
+  // وظائف الاستمارة
+  function toggleForm() {
+    const service = document.getElementById('serviceType').value;
+    document.getElementById('academySection').style.display = (service === "اشتراك في الأكاديمية") ? "block" : "none";
+  }
+
+  function calcAge() {
+    const bDate = document.getElementById('pBirth').value;
+    const badge = document.getElementById('ageVal');
+    if (bDate) {
+        const diff = new Date() - new Date(bDate);
+        const age = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+        badge.textContent = `العمر: ${age} سنة`;
+        badge.style.display = "inline-block";
+    }
+  }
+
+  function sendToWA() {
+    const num = "201025795722";
+    const service = document.getElementById('serviceType').value;
+    const phone = document.getElementById('pPhone').value;
+    if (!service || !phone) { alert("كمل البيانات يا بطل!"); return; }
+
+    let msg = `طلب جديد لـ ProStep:%0A- الخدمة: ${service}%0A- التليفون: ${phone}`;
+    if (service === "اشتراك في الأكاديمية") {
+        msg += `%0A- الاسم: ${document.getElementById('pName').value}%0A- ${document.getElementById('ageVal').textContent}%0A- المدرسة: ${document.getElementById('pSchool').value}`;
+    }
+    window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
+}
+</script>
+
+</body>
+</html>
